@@ -6,7 +6,7 @@ export function Calculator() {
   const [distance, setDistance] = useState<string>("");
   const [total, setTotal] = useState<number | null>(null);
 
-  const BASE_RATE = 50;
+  const BASE_RATE = 110;
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault();

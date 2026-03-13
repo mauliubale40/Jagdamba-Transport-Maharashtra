@@ -37,15 +37,15 @@ export function Deals() {
                   </div>
                   <div>
                     <h3 className="text-2xl font-display font-bold">Standard Base Rate</h3>
-                    <p className="text-3xl font-black text-primary">₹50 <span className="text-base text-gray-400 font-sans font-normal">/ kilometer</span></p>
+                    <p className="text-3xl font-black text-primary">₹110 <span className="text-base text-gray-400 font-sans font-normal">/ kilometer</span></p>
                   </div>
                 </div>
 
                 <ul className="space-y-4">
                   {[
-                    "Short Distance (1-100 km): Flat ₹50/km",
-                    "Medium Distance (101-500 km): Discounted to ₹48/km",
-                    "Long Distance (500+ km): Best Value ₹45/km",
+                    "Short Distance (1-100 km): Flat ₹110/km",
+                    "Medium Distance (101-500 km): Discounted to ₹105/km",
+                    "Long Distance (500+ km): Best Value ₹100/km",
                     "Zero toll charges for priority partners",
                     "24/7 dedicated state-wide support"
                   ].map((item, i) => (
@@ -95,7 +95,7 @@ export function Deals() {
                 <div className="text-sm font-bold uppercase tracking-wider text-secondary/70">GPS Tracking</div>
               </div>
               <div>
-                <div className="text-4xl font-black mb-1">₹50</div>
+                <div className="text-4xl font-black mb-1">₹110</div>
                 <div className="text-sm font-bold uppercase tracking-wider text-secondary/70">Fixed Base Rate</div>
               </div>
             </div>
