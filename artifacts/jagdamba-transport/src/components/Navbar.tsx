@@ -16,6 +16,7 @@ export function Navbar() {
     { name: "Home", href: "#home" },
     { name: "Our Fleet", href: "#fleet" },
     { name: "Deals & Rates", href: "#rates" },
+    { name: "Routes", href: "#routes" },
     { name: "Calculator", href: "#calculator" },
     { name: "Contact", href: "#contact" },
   ];

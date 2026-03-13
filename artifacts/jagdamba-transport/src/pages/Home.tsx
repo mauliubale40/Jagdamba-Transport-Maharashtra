@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Fleet } from "@/components/Fleet";
 import { Deals } from "@/components/Deals";
+import { Routes } from "@/components/Routes";
 import { Calculator } from "@/components/Calculator";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Fleet />
         <Deals />
+        <Routes />
         <Calculator />
         <Contact />
       </main>
