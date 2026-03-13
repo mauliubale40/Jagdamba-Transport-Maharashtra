@@ -1,12 +1,9 @@
 import { useState } from "react";
-import { Phone, User, MessageSquare, Send } from "lucide-react";
-import { useSubmitContact } from "@/hooks/use-contact";
-import { useToast } from "@/hooks/use-toast";
+import { Phone, User, MessageSquare, Send, CheckCircle } from "lucide-react";
 
 export function Contact() {
   const [formData, setFormData] = useState({ name: "", phone: "", message: "" });
-  const { mutate, isPending } = useSubmitContact();
-  const { toast } = useToast();
+  const [sent, setSent] = useState(false);
 
   const OWNER_NAME = "Prajwal Bharat Jadhav";
   const PHONE = "7972548948";
@@ -14,22 +11,28 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    mutate(formData, {
-      onSuccess: () => {
-        toast({
-          title: "Message Sent",
-          description: "We will get back to you shortly.",
-        });
-        setFormData({ name: "", phone: "", message: "" });
-      },
-    });
+
+    const text =
+      `🚛 *New Inquiry - Jagdamba Transport*\n\n` +
+      `👤 *Name:* ${formData.name}\n` +
+      `📞 *Phone:* ${formData.phone}\n` +
+      `📦 *Load Details / Destination:*\n${formData.message}\n\n` +
+      `_Sent via Jagdamba Transport Website_`;
+
+    const whatsappUrl = `https://wa.me/91${PHONE}?text=${encodeURIComponent(text)}`;
+    window.open(whatsappUrl, "_blank");
+
+    setSent(true);
+    setFormData({ name: "", phone: "", message: "" });
+
+    setTimeout(() => setSent(false), 5000);
   };
 
   return (
     <section id="contact" className="py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          
+
           {/* Contact Info */}
           <div>
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
@@ -78,8 +81,19 @@ export function Contact() {
 
           {/* Contact Form */}
           <div className="bg-card border border-border rounded-3xl p-8 md:p-10 shadow-xl">
-            <h3 className="text-2xl font-display font-bold mb-8">Send us an Inquiry</h3>
-            
+            <h3 className="text-2xl font-display font-bold mb-2">Send us an Inquiry</h3>
+            <p className="text-muted-foreground text-sm mb-8 flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-[#25D366]" />
+              Your inquiry will be sent directly to our WhatsApp
+            </p>
+
+            {sent && (
+              <div className="mb-6 flex items-center gap-3 bg-green-500/10 border border-green-500/30 text-green-600 rounded-xl px-4 py-3 font-semibold">
+                <CheckCircle className="w-5 h-5 shrink-0" />
+                Inquiry sent to WhatsApp! We'll reply shortly.
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-bold text-foreground mb-2 uppercase tracking-wide">
@@ -89,8 +103,9 @@ export function Contact() {
                   type="text"
                   id="name"
                   value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full bg-background border-2 border-border rounded-xl px-4 py-3 font-medium focus:outline-none focus:border-primary transition-all"
+                  placeholder="Enter your full name"
                   required
                 />
               </div>
@@ -103,8 +118,9 @@ export function Contact() {
                   type="tel"
                   id="phone"
                   value={formData.phone}
-                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full bg-background border-2 border-border rounded-xl px-4 py-3 font-medium focus:outline-none focus:border-primary transition-all"
+                  placeholder="Your mobile number"
                   required
                 />
               </div>
@@ -117,19 +133,19 @@ export function Contact() {
                   id="message"
                   rows={4}
                   value={formData.message}
-                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full bg-background border-2 border-border rounded-xl px-4 py-3 font-medium focus:outline-none focus:border-primary transition-all resize-none"
+                  placeholder="Describe your load, pickup & delivery location..."
                   required
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                disabled={isPending}
-                className="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg uppercase tracking-wider hover:bg-primary/90 transition-all hover:-translate-y-1 shadow-lg flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full bg-[#25D366] text-white py-4 rounded-xl font-bold text-lg uppercase tracking-wider hover:bg-[#20bd5a] transition-all hover:-translate-y-1 shadow-lg flex justify-center items-center gap-2"
               >
-                {isPending ? "Sending..." : "Submit Inquiry"}
-                {!isPending && <Send className="w-5 h-5" />}
+                <Send className="w-5 h-5" />
+                Send to WhatsApp
               </button>
             </form>
           </div>
