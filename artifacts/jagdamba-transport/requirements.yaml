@@ -1,0 +1,26 @@
+packages:
+  "framer-motion": "For premium smooth scroll and entry animations across the landing page"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes safely"
+
+images:
+  - path: "artifacts/jagdamba-transport/public/images/hero-truck.png"
+    description: "High-quality professional industrial shot of a large modern orange transport truck driving on an Indian highway at sunset, cinematic lighting, dramatic shadows"
+    aspect_ratio: "16:9"
+  - path: "artifacts/jagdamba-transport/public/images/truck-6-tyre.png"
+    description: "Professional studio shot of a 6-tyre light commercial transport truck in striking orange color, isolated on a clean light industrial background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/jagdamba-transport/public/images/truck-8-tyre.png"
+    description: "Professional studio shot of an 8-tyre medium heavy commercial transport truck in striking orange color, isolated on a clean light industrial background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/jagdamba-transport/public/images/truck-12-tyre.png"
+    description: "Professional studio shot of a massive 12-tyre heavy commercial transport truck in striking orange color, isolated on a clean light industrial background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/jagdamba-transport/public/images/maharashtra-map.png"
+    description: "Abstract premium 3D stylized map of Maharashtra state with glowing logistics nodes and transport routes, dark navy blue background with vibrant amber and orange glowing accents"
+    aspect_ratio: "1:1"
+
+notes:
+  - Building as a premium single-page application with distinct scrollable sections serving as 'tabs' for better user flow and conversion.
+  - Using pure React state for the freight calculator as requested.
+  - Adding a mock hook for contact form submission to demonstrate mutation state handling.

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Jagdamba Transport"
+version = "1.0.0"
+id = "artifacts/jagdamba-transport"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 25379
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/jagdamba-transport run dev"
+
+[services.env]
+PORT = "25379"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/jagdamba-transport", "run", "build"]
+publicDir = "artifacts/jagdamba-transport/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
