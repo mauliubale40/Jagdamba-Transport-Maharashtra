@@ -3,14 +3,15 @@ import { CheckCircle2, Banknote } from "lucide-react";
 
 export function Deals() {
   return (
-    <section id="rates" className="py-24 bg-secondary text-white relative overflow-hidden">
-      {/* Abstract Map Background */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-full opacity-20 pointer-events-none hidden lg:block">
-        <img 
-          src={`${import.meta.env.BASE_URL}images/maharashtra-map.png`}
-          alt="Maharashtra Map"
-          className="w-full h-full object-contain object-right"
+    <section id="rates" className="py-24 text-white relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={`${import.meta.env.BASE_URL}images/deals-bg.jpg`}
+          alt="Jagdamba Transport"
+          className="w-full h-full object-cover object-center"
         />
+        <div className="absolute inset-0 bg-black/75" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
