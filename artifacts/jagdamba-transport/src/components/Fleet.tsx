@@ -30,8 +30,17 @@ const trucks = [
 
 export function Fleet() {
   return (
-    <section id="fleet" className="py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="fleet" className="py-24 relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={`${import.meta.env.BASE_URL}images/fleet-bg.png`}
+          alt="Fleet Background"
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-background/90" />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
             OUR <span className="text-primary">FLEET</span>
