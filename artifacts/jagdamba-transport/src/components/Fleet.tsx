@@ -58,10 +58,10 @@ export function Fleet() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.2 }}
-              className="bg-card rounded-2xl border border-border overflow-hidden shadow-lg hover:shadow-2xl hover:border-primary/50 transition-all duration-300 group"
+              className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 overflow-hidden shadow-lg hover:shadow-2xl hover:border-primary/60 transition-all duration-300 group"
             >
-              <div className="h-64 overflow-hidden relative bg-gray-100 p-6 flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10" />
+              <div className="h-64 overflow-hidden relative bg-white/5 p-6 flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10" />
                 <img
                   src={`${import.meta.env.BASE_URL}images/${truck.image}`}
                   alt={truck.name}
@@ -70,17 +70,17 @@ export function Fleet() {
               </div>
               
               <div className="p-8">
-                <h3 className="text-2xl font-display font-bold mb-3">{truck.name}</h3>
-                <p className="text-muted-foreground mb-6 h-16">{truck.desc}</p>
+                <h3 className="text-2xl font-display font-bold mb-3 text-white">{truck.name}</h3>
+                <p className="text-white/70 mb-6 h-16">{truck.desc}</p>
                 
-                <div className="space-y-3 pt-4 border-t border-border">
-                  <div className="flex items-center gap-3 text-sm font-semibold">
+                <div className="space-y-3 pt-4 border-t border-white/20">
+                  <div className="flex items-center gap-3 text-sm font-semibold text-white/80">
                     <Weight className="w-5 h-5 text-primary" />
-                    <span>CAPACITY: <span className="text-foreground">{truck.capacity}</span></span>
+                    <span>CAPACITY: <span className="text-white">{truck.capacity}</span></span>
                   </div>
-                  <div className="flex items-center gap-3 text-sm font-semibold">
+                  <div className="flex items-center gap-3 text-sm font-semibold text-white/80">
                     <Package className="w-5 h-5 text-primary" />
-                    <span>IDEAL FOR: <span className="text-foreground">{truck.idealFor}</span></span>
+                    <span>IDEAL FOR: <span className="text-white">{truck.idealFor}</span></span>
                   </div>
                 </div>
               </div>
