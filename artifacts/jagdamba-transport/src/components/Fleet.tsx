@@ -5,7 +5,7 @@ const trucks = [
   {
     id: "6-tyre",
     name: "6-Tyre Truck",
-    image: "truck-6-tyre.png",
+    image: "8tyretruck.jpg",
     capacity: "Up to 9 Tons",
     idealFor: "City Routes & Light Industrial",
     desc: "Perfect for swift deliveries within cities and inter-district short hauls. Highly maneuverable."
