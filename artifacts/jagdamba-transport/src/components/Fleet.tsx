@@ -13,7 +13,7 @@ const trucks = [
   {
     id: "8-tyre",
     name: "8-Tyre Truck",
-    image: "truck-8-tyre.png",
+    image: "6tyre.jpg",
     capacity: "Up to 15 Tons",
     idealFor: "District Routes & Medium Loads",
     desc: "The workhorse of our fleet. Excellent balance of payload capacity and fuel efficiency across Maharashtra."
