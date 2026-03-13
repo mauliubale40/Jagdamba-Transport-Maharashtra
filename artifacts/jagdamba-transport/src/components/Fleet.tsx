@@ -22,7 +22,7 @@ const trucks = [
     id: "12-tyre",
     name: "12-Tyre Truck",
     image: "12tyretruck.jpg",
-    capacity: "Up to 25 Tons",
+    capacity: "Up to 26 Tons",
     idealFor: "Full State Coverage & Heavy Loads",
     desc: "Designed for maximum payload. Ideal for industrial machinery, bulk raw materials, and long statewide hauls."
   }
